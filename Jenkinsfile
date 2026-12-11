@@ -69,7 +69,7 @@ pipeline {
                     APP_PORT=${STAGING_PORT} \
                     APP_ENV=STAGING \
                     DATA_DIR=${STAGING_DATA} \
-                    docker compose -p velora-staging up -d --build
+                    docker compose -p velora-staging up -d
                 """
             }
         }
@@ -87,7 +87,7 @@ pipeline {
                     APP_PORT=${PROD_PORT} \
                     APP_ENV=PRODUCTION \
                     DATA_DIR=${PROD_DATA} \
-                    docker compose -p velora-prod up -d --build
+                    docker compose -p velora-prod up -d
                 """
                 sh """
                     for i in 1 2 3 4 5 6; do
